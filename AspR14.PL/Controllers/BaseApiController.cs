@@ -13,6 +13,6 @@ namespace AspR14.PL.Controllers
     public class BaseApiController : ControllerBase
     {
         protected string CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
-        
+
     }
 }

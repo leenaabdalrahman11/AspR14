@@ -15,8 +15,8 @@ namespace AspR14.PL.Extensions
             services.AddSwaggerGen();
             services.AddDatabaseExtensions(configuration);  
             services.AddIdentityExtensions();
-
-            services.AddApplicationServicesExtensions();
+            services.AddHttpContextAccessor();
+            services.AddApplicationServicesExtensions(configuration);
             services.AddAuthenticationExtensions(configuration);
             services.AddLocalizationExtension();
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AspR14.DAL.Models;
 
 namespace AspR14.DAL.DTOs.Responses
 {
@@ -41,6 +42,11 @@ public class Result<T>
             Errors = errors
         };
     }
-}
+
+        public static Result<PaginationResponse<ProductResponse>> Ok(PaginationResponse<Product> result, string v)
+        {
+            throw new NotImplementedException();
+        }
+    }
 
 }

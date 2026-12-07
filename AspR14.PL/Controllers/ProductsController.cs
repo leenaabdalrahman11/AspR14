@@ -58,7 +58,7 @@ namespace AspR14.PL.Controllers
         [HttpGet("")]
         public async Task<IActionResult> GetAllProducts()
         {
-            var result = await _productService.GetAllProductsAsync();
+            var result = await _productService.GetAllProducts(new ProductQueryRequest());
             return result.IsSuccess ? Ok(result) : BadRequest(result);
         }
 

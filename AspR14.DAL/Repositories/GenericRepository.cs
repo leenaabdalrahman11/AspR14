@@ -40,6 +40,27 @@ namespace AspR14.DAL.Repositories
             //var data = _context.Set<T>().ToListAsync();// give me data from Db and put them on user ram
             return await query.ToListAsync();
         }
+        public IQueryable<T> GetQueryable(
+    Expression<Func<T, bool>>? filter = null,
+    string[]? includes = null)
+{
+    IQueryable<T> query = _context.Set<T>();
+
+    if (includes != null)
+    {
+        foreach (var include in includes)
+        {
+            query = query.Include(include);
+        }
+    }
+
+    if (filter is not null)
+    {
+        query = query.Where(filter);
+    }
+
+    return query;
+}
         public async Task<T> GetOne(Expression<Func<T ,bool>> filter, string[]? includes=null)
         {
             IQueryable<T> query = _context.Set<T>();//Store the data in the server's RAM and wait,Jaida may edit it later 

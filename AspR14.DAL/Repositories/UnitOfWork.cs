@@ -15,6 +15,7 @@ namespace AspR14.DAL.Repositories
         private ICategoryRepository? _categoryRepository;
         private IProductRepository? _productRepository;
         private ICartRepository? _cartRepository;
+        private IOrderRepository? _orderRepository;
         public ICategoryRepository CategoryRepository
         {
             get
@@ -50,6 +51,19 @@ namespace AspR14.DAL.Repositories
                 }
 
                 return _cartRepository;
+            }
+        }
+
+        public IOrderRepository OrderRepository
+        {
+            get
+            {
+                if (_orderRepository is null)
+                {
+                    _orderRepository = new OrderRepository(_context);
+                }
+
+                return _orderRepository;
             }
         }
 
