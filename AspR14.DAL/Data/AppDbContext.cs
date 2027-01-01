@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using AspR14.DAL.Models;
+using AspR14.DAL.Models.KASHOP.DAL.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,8 @@ namespace AspR14.DAL.Data
         public DbSet<Product> Products { get; set; }
         public DbSet<ProductTranslation> ProductTranslations { get; set; }
         public DbSet<CartItem> CartItems { get; set; }
-
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderItem> OrderItems { get; set; }
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         public AppDbContext(DbContextOptions<AppDbContext> options, IHttpContextAccessor httpContextAccessor) : base(options)
@@ -27,7 +29,7 @@ namespace AspR14.DAL.Data
      CancellationToken cancellationToken = default)
         {
             var currentUserId = _httpContextAccessor.HttpContext?
-                .User.FindFirst(
+                .User?.FindFirst(
                     System.Security.Claims.ClaimTypes.NameIdentifier
                 )?.Value;
 
@@ -41,22 +43,25 @@ namespace AspR14.DAL.Data
                 throw new UnauthorizedAccessException(
                     "Authenticated user is required to save auditable entities.");
             }
-
-            foreach (var entry in entries)
+            if (currentUserId != null)
             {
-                if (entry.State == EntityState.Added)
+                foreach (var entry in entries)
                 {
-                    entry.Entity.CreatedById = currentUserId!;
-                    entry.Entity.CreatedOn = DateTime.UtcNow;
-                }
-                else if (entry.State == EntityState.Modified)
-                {
-                    entry.Entity.UpdatedById = currentUserId!;
-                    entry.Entity.UpdatedOn = DateTime.UtcNow;
+                    if (entry.State == EntityState.Added)
+                    {
+                        entry.Entity.CreatedById = currentUserId!;
+                        entry.Entity.CreatedOn = DateTime.UtcNow;
+                    }
+                    else if (entry.State == EntityState.Modified)
+                    {
+                        entry.Entity.UpdatedById = currentUserId!;
+                        entry.Entity.UpdatedOn = DateTime.UtcNow;
 
-                    entry.Property(x => x.CreatedById).IsModified = false;
-                    entry.Property(x => x.CreatedOn).IsModified = false;
+                        entry.Property(x => x.CreatedById).IsModified = false;
+                        entry.Property(x => x.CreatedOn).IsModified = false;
+                    }
                 }
+
             }
 
             return base.SaveChangesAsync(cancellationToken);

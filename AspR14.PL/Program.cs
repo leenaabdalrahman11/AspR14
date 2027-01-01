@@ -14,6 +14,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using AspR14.PL.Extensions;
 using AspR14.BLL.Mapping;
+using System.Text.Json.Serialization;
 
 namespace AspR14.PL
 {
@@ -38,13 +39,18 @@ namespace AspR14.PL
                .GetRequiredService<IOptions<RequestLocalizationOptions>>()
                .Value
             );
-
+            
+            builder.Services.AddControllers().AddJsonOptions(x =>
+            {
+               x.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+            });
             app.Use(async (context, next) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
 
                 await next();
             });
+
             MapesterConfig.MapsterConfigRegister();
 
             if (app.Environment.IsDevelopment())
@@ -52,6 +58,7 @@ namespace AspR14.PL
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+
             //app.UseStaticFiles();
             app.UseHttpsRedirection();
 

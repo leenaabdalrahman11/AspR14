@@ -10,6 +10,7 @@ namespace AspR14.DAL.Repositories
         ICategoryRepository CategoryRepository { get; }
         IProductRepository ProductRepository { get; }
         ICartRepository CartRepository { get; }
+        IOrderRepository OrderRepository {get;}
         Task<int> CompleteAsync();
     }
 }

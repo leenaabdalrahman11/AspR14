@@ -29,17 +29,21 @@ namespace AspR14.BLL.Mapping
          .Where(t => t.Language == CultureInfo.CurrentUICulture.Name)
          .Select(t => t.Language)
          .FirstOrDefault());
-       
+
             TypeAdapterConfig<ProductRequest, Product>
     .NewConfig()
     .Ignore(dest => dest.MainImage)
     .Ignore(dest => dest.SubImages);
-        
 
-          TypeAdapterConfig<CartItem, CartItemResponse>.NewConfig()
-            .Map(dest => dest.ProductName, src => src.Product.Translations.Where(t => t.Language == CultureInfo.CurrentUICulture.Name)
-            .Select(t => t.Name).FirstOrDefault())
-            .Map(dest => dest.Price, src => src.Product.Price)
-            .Map(dest => dest.MainImageUrl,src => src.Product.MainImage);
-    }}
+
+            TypeAdapterConfig<CartItem, CartItemResponse>.NewConfig()
+              .Map(dest => dest.ProductName, src => src.Product.Translations.Where(t => t.Language == CultureInfo.CurrentUICulture.Name)
+              .Select(t => t.Name).FirstOrDefault())
+              .Map(dest => dest.Price, src => src.Product.Price)
+              .Map(dest => dest.MainImageUrl, src => src.Product.MainImage);
+
+            TypeAdapterConfig<DAL.Models.Order, OrderSummaryResponse>.NewConfig()
+        .Map(dest => dest.ItemsCount, src => src.OrderItem.Sum(i => i.Count));
+        }
+    }
 }
