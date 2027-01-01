@@ -12,7 +12,8 @@ namespace AspR14.DAL.Data
     {
         public DbSet<Category> Categories { get; set; }
         public DbSet<CategoryTranslation> CategoryTranslations { get; set; }
-
+        public DbSet<Product> Products { get; set; }
+        public DbSet<ProductTranslation> ProductTranslations { get; set; }
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         public AppDbContext(DbContextOptions<AppDbContext> options, IHttpContextAccessor httpContextAccessor) : base(options)
@@ -44,5 +45,37 @@ namespace AspR14.DAL.Data
 
             return base.SaveChangesAsync(cancellationToken);
         }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    base.OnModelCreating(modelBuilder);
+
+    modelBuilder.Entity<Category>()
+        .HasOne(c => c.CreatedBy)
+        .WithMany()
+        .HasForeignKey(c => c.CreatedById)
+        .OnDelete(DeleteBehavior.NoAction);
+
+    modelBuilder.Entity<Category>()
+        .HasOne(c => c.UpdatedBy)
+        .WithMany()
+        .HasForeignKey(c => c.UpdatedById)
+        .OnDelete(DeleteBehavior.NoAction);
+
+    modelBuilder.Entity<Product>()
+        .HasOne(p => p.CreatedBy)
+        .WithMany()
+        .HasForeignKey(p => p.CreatedById)
+        .OnDelete(DeleteBehavior.NoAction);
+
+    modelBuilder.Entity<Product>()
+        .HasOne(p => p.UpdatedBy)
+        .WithMany()
+        .HasForeignKey(p => p.UpdatedById)
+        .OnDelete(DeleteBehavior.NoAction);
+
+    modelBuilder.ApplyConfigurationsFromAssembly(
+        typeof(AppDbContext).Assembly);
+}
+   
     }
 }
